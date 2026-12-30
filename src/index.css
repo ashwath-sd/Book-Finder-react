@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: #101929;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #F3EEE0;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #C9A227;
+  color: #141F33;
+}
+
+/* Custom scrollbar to match the study-desk aesthetic */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0C131F;
+}
+::-webkit-scrollbar-thumb {
+  background: #31456A;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A227;
+}
+
+/* Focus states, visible everywhere per accessibility floor */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Card catalog paper texture */
+.catalog-paper {
+  background-color: #FAF6EA;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 26px, rgba(20,31,51,0.07) 27px);
+  box-shadow: 0 1px 2px rgba(4,7,10,0.4), 0 20px 40px -12px rgba(4,7,10,0.6);
+}
+
+/* Guide-hole punches on the catalog card, like a real index card */
+.catalog-hole {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #cfc7ac, #a89f86 60%, #8b8267);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Ink checkout stamp */
+.ink-stamp {
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  padding: 2px 10px;
+  transform: rotate(-8deg);
+  letter-spacing: 0.12em;
+  mix-blend-mode: multiply;
+}
+
+/* Wood shelf ledge under each row of book spines */
+.shelf-ledge {
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #8a6238 0%, #5e3d22 55%, #4a2f1a 100%);
+  box-shadow: 0 6px 10px -4px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+/* Card-catalog drawer label divider */
+.drawer-notch {
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.perspective {
+  perspective: 1200px;
+}
